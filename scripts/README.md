@@ -1,4 +1,4 @@
-Directory of the final figures from the paper, with a short description below.
+Directory of the final figures from the paper, with a short description below. All figures where produced with Gammapy v2.0.2.
 
 Fig 1. Joint TS map towards RXJ1713:  [link to script](joint/joint_maps_fermi_lat_hess.py)
 
