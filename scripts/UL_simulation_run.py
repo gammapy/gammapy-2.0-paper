@@ -526,7 +526,7 @@ def _bayes_ul_grid(dataset, amplitude, a, b, confidence_level, n_coarse=200, n_f
     """
     def stat(x):
         amplitude.value = x
-        value = dataset.stat_sum_likelihood()
+        value = dataset._stat_sum_likelihood()
         return value if np.isfinite(value) else np.inf
 
     coarse = _coarse_grid(a, b, n_coarse)
@@ -905,4 +905,4 @@ if __name__ == "__main__":
         n_jobs=N_JOBS,
     )
 
-    table.write("uls_main_dev.ecsv", format="ascii.ecsv", overwrite=True)
+    table.write("uls_main_2p0p2.ecsv", format="ascii.ecsv", overwrite=True)

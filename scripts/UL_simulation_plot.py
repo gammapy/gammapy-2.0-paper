@@ -67,7 +67,7 @@ def plot_lc_triangle(ax, axh, uls, ylim=None):
     positive = np.concatenate([uls["profile"], uls["sampler"]])
     positive = positive[np.isfinite(positive) & (positive > 0)]
     bins = np.logspace(np.log10(positive.min()), np.log10(positive.max()), 25)
-    # Use reverse METHODS because we want the profile on top??
+    # Use reverse METHODS because we want the profile on top
     for method in reversed(METHODS):
         v = uls[method]
         axh.hist(v[np.isfinite(v) & (v > 0)], bins=bins, orientation="horizontal", color=COLORS[method], alpha=0.6)
@@ -80,7 +80,7 @@ def plot_lc_triangle(ax, axh, uls, ylim=None):
     ax.set_xlim(-0.01 * n, 1.01 * n)  
     
 # Plot the figure
-table = QTable.read("uls_main_dev.ecsv", format="ascii.ecsv")
+table = QTable.read("uls_main.ecsv", format="ascii.ecsv")
 
 fig = plt.figure(figsize=(14, 4 * len(exposures)))
 outer = fig.add_gridspec(len(exposures), len(PRIORS), wspace=0.05, hspace=0.3)
@@ -99,7 +99,7 @@ for i, exposure in enumerate(exposures):
             ax.set_ylabel("95% UL [TeV$^{-1}$ cm$^{-2}$ s$^{-1}$]")
         else:
             axh.tick_params(axis='y', which='both', left=False, labelleft=False)
-            axh.set_yticklabels([])
+        axh.set_yticklabels([])
         if i == len(exposures) - 1:
             ax.set_xlabel("Realization")
             axh.set_xlabel("Occurrence")
